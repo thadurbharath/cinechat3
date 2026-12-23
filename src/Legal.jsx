@@ -1,0 +1,40 @@
+import {useState} from 'react';
+// Replace these placeholders before launch and have a lawyer review the text.
+export const TERMS_VERSION='2026-12-18';
+const ORG='[Your name or company]',EMAIL='[support email]',GO='[Grievance Officer name and email]';
+const DOCS={
+terms:['Terms and Conditions',[
+['1. About CineChat',`CineChat is a social network where film makers, actors, musicians and crew share their work and find collaborators. It is run by ${ORG}. By creating an account or logging in you agree to these Terms and the Privacy Policy.`],
+['2. Who can use CineChat','You can use CineChat at any age. If you are under 18, you must give a parent or guardian email and have their permission. Until a parent or guardian is verified, your account stays private, hidden from other users, and cannot send messages. You must give a true date of birth. We may close accounts that give a false age.'],
+['3. Your account','Keep your password private and turn on two-step verification. You are responsible for activity on your account. Tell us at once if you think someone else has used it. One person, one account. Do not pretend to be someone else.'],
+['4. Your content','You own what you post. You give CineChat permission to store and show it to the audience you choose, so the service can work. Only post work you have the right to share, and only post photos or videos of other people if they agree. For anyone under 18, a parent or guardian must agree to their photos and performances being posted.'],
+['5. What is not allowed','Harassment, bullying, threats, hate, or abuse. Sexual content involving children, or any sexual exploitation. Sharing intimate images without consent. Nudity or sexual content. Violence or gore. Scams, fake casting calls, or asking for money to be cast. Impersonation. Spam, bots and fake engagement. Illegal content. Attempts to hack, scrape or overload the service. Contacting young users in a way that makes them unsafe.'],
+['6. Casting calls and meetings','CineChat does not check casting calls, producers or projects. Never pay to be cast. Meet new people in public places and tell someone you trust. Young artists should always be accompanied by a parent or guardian. Report anything that feels wrong.'],
+['7. Reporting, blocking and enforcement','You can block anyone and report posts, comments, photos and profiles. We may remove content, limit features, suspend or close accounts that break these Terms, and we may report serious cases such as child safety concerns to the authorities. You can ask us to review a decision by writing to '+EMAIL+'.'],
+['8. Verified badge and 18+ content','A Verified badge means we checked that the person is who they say they are. It is not an endorsement. Posts and casting calls marked 18+ are hidden from users under 18. Marking content correctly is your responsibility.'],
+['9. Ending your account','You can delete your account at any time in Settings. We then delete your profile, posts, photos and messages, except what the law requires us to keep.'],
+['10. Our responsibility','CineChat is provided as it is. We work to keep it safe and available but cannot promise it will always be error-free. To the extent the law allows, we are not responsible for the actions of other users or for deals made between users.'],
+['11. Changes and law','We may update these Terms and will tell you about important changes. These Terms are governed by the laws of India. Contact: '+EMAIL+'.']]],
+privacy:['Privacy Policy',[
+['1. Who we are',`${ORG} runs CineChat and is responsible for your personal data. Contact: ${EMAIL}. Grievance Officer: ${GO}.`],
+['2. What we collect','Account details: name, email, role, location text, bio, date of birth, and a guardian email if you are under 18. Content you add: posts, comments, photos, portfolio items, messages, casting applications and reports. Optional: your coordinates, only if you tap Use my location. Technical data: basic logs such as IP address and device type, used for security.'],
+['3. Why we use it','To run your account, show your profile and posts to the audience you choose, help you find nearby collaborators, deliver messages and notifications, keep CineChat safe (spam, abuse, child safety), and meet legal duties. We do not sell your data. We do not use your data for targeted advertising, and we do not track the behaviour of users under 18.'],
+['4. Who can see what','Public accounts: anyone signed in to CineChat can see your profile, posts and portfolio. Private accounts: only people you approve can see your posts and photos. Messages are visible only to the people in the conversation. Your date of birth and guardian email are never shown to other users. Photos are stored privately and shown through short-lived links.'],
+['5. Young users','If you are under 18, a parent or guardian must agree to this policy. Your account is private by default, your location is never saved, you are hidden from search until a guardian is verified, adults can only message you if you follow them, and adult-only content is hidden from you. A parent or guardian can contact us at '+EMAIL+' to see, correct or delete the child\'s data.'],
+['6. Who we share data with','Our service providers who host the app, store files and send email, only to run CineChat. We may share data with authorities when the law requires it or to protect someone\'s safety. We do not share your data with advertisers.'],
+['7. Keeping your data safe','We use encryption in transit, access rules enforced in the database, private file storage, rate limits, and optional two-step verification. No system is perfectly safe. If a breach affects you, we will tell you and the authorities as the law requires.'],
+['8. How long we keep it','While your account is active. When you delete your account we remove your data. Safety reports and legal records may be kept for as long as needed to protect users or meet the law. Backups are overwritten on a regular schedule.'],
+['9. Your rights','You can see and correct your details in Settings, download your data, change who can see your profile, withdraw consent, and delete your account. You can also write to '+EMAIL+' or to the Grievance Officer. If you are not satisfied you may complain to the Data Protection Board of India under the Digital Personal Data Protection Act, 2023.'],
+['10. Changes','If we change this policy in an important way, we will tell you in the app and ask you to agree again.']]],
+guidelines:['Community Guidelines',[
+['Be respectful','Treat people the way you would on a film set. No bullying, hate or threats.'],
+['Keep it safe','No sexual or violent content. Never ask young users for private photos, to move to another app, or to meet alone. Never ask anyone for money to be cast.'],
+['Share your own work','Credit your team. Only post what you have the right to share, and get permission to show other people, especially children.'],
+['Be honest','Use your real name and role. No fake casting calls, fake accounts or spam.'],
+['Mark adult content','Tag casting calls and posts for adults only as 18+.'],
+['Use the tools','Block anyone who makes you uncomfortable. Report posts, comments, photos and profiles. Parents and guardians can contact us at '+EMAIL+'.']]]};
+export default function Legal({tab,onClose}){const [t,setT]=useState(tab||'terms'),[ ,title,items]=[0,...DOCS[t]];
+  return <div className="modal" onClick={onClose}><div className="card" style={{maxWidth:640,maxHeight:'85vh',overflow:'auto'}} onClick={e=>e.stopPropagation()}>
+    <div className="tabs" style={{marginBottom:10}}>{[['terms','Terms'],['privacy','Privacy Policy'],['guidelines','Guidelines']].map(([k,l])=><button key={k} className={'chip '+(t===k?'on':'')} onClick={()=>setT(k)}>{l}</button>)}<button className="btn s sm" style={{marginLeft:'auto'}} onClick={onClose}>Close</button></div>
+    <h2 style={{fontSize:18}}>{title}</h2><small style={{color:'var(--mu)'}}>Version {TERMS_VERSION}</small>
+    {items.map(([h,p])=><div key={h} style={{marginTop:12}}><b>{h}</b><p style={{color:'var(--mu)'}}>{p}</p></div>)}</div></div>}
